@@ -1,0 +1,13 @@
+# models/staging/sources.yml
+version: 2 # Optional in dbt v1.5+, only version 2 is supported
+
+sources:
+  - name: demo
+    database: demo         
+    schema: demo_schema 
+    
+
+    tables:
+      - name: weather 
+      - name: bike
+      
