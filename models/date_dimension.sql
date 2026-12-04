@@ -4,14 +4,11 @@ WITH CTE AS (
     DATE(TO_TIMESTAMP(STARTED_AT)) AS DATE_STARTEDAT,
     HOUR (TO_TIMESTAMP(STARTED_AT)) AS HOUR_STARTED,
 
-    CASE 
-    WHEN DAYNAME(TO_TIMESTAMP(STARTED_AT)) IN ('Sun', 'Sat') 
-    then 'weekend'
-    else 'aweekday'
-    END AS DAY_type,
-
+   
+       {{day_type('STARTED_AT')}} AS DAY_TYPE,
        {{function1('STARTED_AT')}} AS DATE_STATUS,
-       {{get_season('STARTED_AT')}} AS SEASON       
+       {{get_season('STARTED_AT')}} AS SEASON
+       
        from
        
      {{source('demo', 'bike')}} where

@@ -1,22 +1,29 @@
-{% macro function1(x)%}  
+{% macro function1(x) %}
 
-Case WHEN TO_TIMESTAMP({{ x }})< current_date ()
- THEN 'PAST'  
- ELSE 'FUTURE'
-END 
+    case when to_timestamp({{ x }}) < current_date() then 'PAST' else 'FUTURE' end
+
+{% endmacro %}
+
+
+{% macro get_season(x) %}
+    case
+        when month(to_timestamp({{ x }})) in (12, 1, 2)
+        then 'winter'
+        when month(to_timestamp({{ x }})) in (3, 4, 5)
+        then 'spring'
+        when month(to_timestamp({{ x }})) in (6, 7, 8)
+        then 'summer'
+        else 'autumn'
+    end
+
+{% endmacro %}
+
+{% macro day_type(x) %}
+    case
+        when dayname(to_timestamp({{x}})) in ('Sun', 'Sat')
+        then 'weekend'
+        else 'weekday'
+    end 
 
 {% endmacro%}
 
-
-{% macro get_season(x)%}  
- CASE
-    WHEN MONTH(TO_TIMESTAMP({{ x }})) IN (12,1,2)  
-    THEN 'winter'
-    WHEN MONTH(TO_TIMESTAMP({{ x }})) IN (3,4,5)
-    THEN 'spring'
-    WHEN MONTH(TO_TIMESTAMP({{ x }})) IN (6,7,8) 
-    THEN 'summer'
-    ELSE 'autumn'
- END   
-    
-{% endmacro%}
