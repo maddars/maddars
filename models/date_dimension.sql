@@ -10,7 +10,7 @@ WITH CTE AS (
     else 'aweekday'
     END AS DAY_type,
 
-       {{function1('STARTED_AT')}}
+       {{function1('STARTED_AT')}} AS date_satus,
        {{get_season('STARTED_AT')}}
 
 
