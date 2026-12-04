@@ -10,20 +10,18 @@ WITH CTE AS (
     else 'aweekday'
     END AS DAY_type,
 
-    CASE
-    WHEN MONTH(TO_TIMESTAMP(STARTED_AT)) IN (12,1,2)
-    THEN 'winter'
-    WHEN MONTH(TO_TIMESTAMP(STARTED_AT)) IN (3,4,5)
-    THEN 'spring'
-    WHEN MONTH(TO_TIMESTAMP(STARTED_AT)) IN (6,7,8) 
-    THEN 'summer'
-    ELSE 'autumn'
-    end as SEASON
+       {{function1('STARTED_AT')}
+       {{function('get_season')}
 
 
-    from 
+       
+       from
+       
      {{source('demo', 'bike')}} where
       STARTED_AT !='started_at'
       LIMIT 10)
+      
+
+      
     SELECT * from CTE
     
