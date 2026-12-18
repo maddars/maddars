@@ -5,7 +5,7 @@ distinct
  start_lat as station_lat,
  start_ING as start_station_lng 
 
-from {{ source('demo', 'bike') }}
+from {{ ref('stg_bike') }}
 where RIDE_ID !='ride_id' 
 
 limit 10)

@@ -11,7 +11,7 @@ WITH CTE AS (
        
        from
        
-     {{source('demo', 'bike')}} where
+     {{ ref('stg_bike') }} where
       STARTED_AT !='started_at'
       LIMIT 10)
       
